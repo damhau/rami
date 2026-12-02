@@ -1,49 +1,14 @@
-# Managed by secubot (false positives agreed by triage + adversarial review).
+# Managed by secubot: false positives agreed by triage, and (source: upstream)
+# dependencies waiting for a fixed release, which lapse once a fix is reported.
 # Entries expire and are then re-triaged. Delete an entry to force re-triage now.
 suppressions:
 - id: 8c8b5c85f375
   reason: 'secubot triage: false positive (high confidence). The flagged line is in
-    the Vite config''s `server.proxy` block (web/vite.config.ts:12-18). That block
-    only applies when you run the local dev server (`vite dev`). It does not end up
-    in the production build. It forwards `/ws` from the dev server to a backend on
-    the developer''s own machine (default `localhost:8000`, lines 5-9), so the plain
-    `ws://` hop only carries local traffic. The browser client d'
-  expires: '2026-12-01'
-  created: '2026-11-01'
-  source: triage
-- id: b57456279fd2
-  reason: 'secubot triage: false positive (high confidence). According to the advisory,
-    the vulnerability is in pydantic-settings'' `NestedSecretsSettingsSource`. That
-    source is only active when `secrets_dir` is configured and `secrets_nested_subdir=True`.
-    Only one file in the repository uses pydantic-settings, `src/rami/core/config.py`.
-    Its `Settings` class sets only `env_prefix`, `env_file` and `extra` in `SettingsConfigDict`
-    (line 21). It sets no `secrets'
-  expires: '2026-12-01'
-  created: '2026-11-01'
-  source: triage
-- id: dc22c3d44f74
-  reason: 'secubot triage: false positive (high confidence). The advisory concerns
-    a CA trust-store problem: certifi bundles an emSign root whose intermediates had
-    compromised keys, so a client that trusts the bundle and makes outbound TLS connections
-    could be intercepted by an on-path attacker. That needs (a) certifi installed
-    in production and (b) the app making outbound TLS connections that use the certifi
-    bundle. Neither holds here.
-
-
-    (a) In uv.lock, cer'
-  expires: '2026-12-01'
-  created: '2026-11-01'
-  source: triage
-- id: e35183ac9bbe
-  reason: 'secubot triage: false positive (high confidence). starlette 1.2.1 is installed
-    as a transitive dependency of fastapi 0.136.3 (uv.lock:321-327, 957-958). The
-    production app is a FastAPI service (src/rami/main.py). Neither vulnerable code
-    path is used in production.
-
-
-    CVE-2026-54283 (urlencoded form limits ignored): this only matters if form data
-    gets parsed, through `request.form()` or FastAPI `Form()`/`File()` parameters.
-    I grepped src/ and found '
-  expires: '2026-12-01'
-  created: '2026-11-01'
+    the Vite dev-server config, inside `server.proxy`, at web/vite.config.ts:12-18.
+    Vite only uses this setting while `vite dev` runs on a developer''s machine. It
+    is not part of the production build output, and no browser client opens a connection
+    from it. The setting makes the local dev server forward `/ws` traffic to the backend.
+    By default the backend is `localhost:8000` (lin'
+  expires: '2027-01-01'
+  created: '2026-12-02'
   source: triage
